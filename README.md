@@ -93,6 +93,10 @@ Em `deploy/` há exemplos de serviços do systemd e de configuração do Nginx. 
 
 Abra uma *issue* para relatar problema ou sugerir melhoria, ou mande um *pull request*. Não inclua dados de pessoas nem arquivos da pasta `dados/`.
 
+## Créditos
+
+Desenvolvido por **André Guimarães**, agente popular de economia solidária no Paraná, do Programa de Formação Paul Singer.
+
 ## Licença
 
 [MIT](LICENSE). Use, copie, modifique e distribua. O software é oferecido sem garantia.
