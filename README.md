@@ -97,6 +97,8 @@ Abra uma *issue* para relatar problema ou sugerir melhoria, ou mande um *pull re
 
 Desenvolvido por **André Guimarães**, agente popular de economia solidária no Paraná, do Programa de Formação Paul Singer.
 
+Site: [andreguimaraes.online](https://andreguimaraes.online) · E-mail: [contato@andreguimaraes.online](mailto:contato@andreguimaraes.online)
+
 ## Licença
 
 [MIT](LICENSE). Use, copie, modifique e distribua. O software é oferecido sem garantia.
