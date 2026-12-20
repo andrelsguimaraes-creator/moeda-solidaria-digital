@@ -95,7 +95,7 @@ Abra uma *issue* para relatar problema ou sugerir melhoria, ou mande um *pull re
 
 ## Créditos
 
-Desenvolvido por **André Guimarães**, agente popular de economia solidária no Paraná, do Programa de Formação Paul Singer.
+Desenvolvido por **André Guimarães**, agente de economia popular e solidária no Paraná, do Programa de Formação Paul Singer.
 
 Site: [andreguimaraes.online](https://andreguimaraes.online) · E-mail: [contato@andreguimaraes.online](mailto:contato@andreguimaraes.online)
 
