@@ -1,0 +1,15 @@
+# Copie para /etc/systemd/system/ e troque /srv/moeda-solidaria-digital e o usuário.
+[Unit]
+Description=Moeda Solidária Digital - nó da rede
+After=network.target
+
+[Service]
+User=moeda
+WorkingDirectory=/srv/moeda-solidaria-digital
+ExecStart=/bin/sh rede/iniciar-rede.sh
+Restart=always
+RestartSec=5
+MemoryMax=1200M
+
+[Install]
+WantedBy=multi-user.target

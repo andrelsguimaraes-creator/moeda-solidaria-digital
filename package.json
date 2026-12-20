@@ -1,0 +1,29 @@
+{
+  "name": "moeda-solidaria-digital",
+  "version": "1.0.0",
+  "description": "Modelo aberto de moeda social digital, lastreada em real e governada pela comunidade.",
+  "license": "MIT",
+  "private": true,
+  "engines": { "node": ">=20.12" },
+  "main": "servidor.js",
+  "scripts": {
+    "postinstall": "node scripts/preparar.js",
+    "preparar": "node scripts/preparar.js",
+    "rede:criar": "sh rede/criar-rede.sh",
+    "rede": "sh rede/iniciar-rede.sh",
+    "implantar": "node scripts/implantar.js",
+    "start": "node servidor.js",
+    "test": "node scripts/teste-ponta-a-ponta.js",
+    "emitir-teste": "node scripts/emitir-teste.js"
+  },
+  "dependencies": {
+    "ethers": "^6.17.0",
+    "jsqr": "^1.4.0",
+    "qrcode-generator": "^1.5.2",
+    "solc": "0.8.39"
+  },
+  "overrides": {
+    "ws": ">=8.22.3 <9",
+    "tmp": "0.2.7"
+  }
+}

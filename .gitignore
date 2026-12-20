@@ -1,0 +1,8 @@
+# segredos e dados da sua moeda: NUNCA publique
+.env
+dados/
+
+node_modules/
+# copiadas de node_modules por "npm run preparar"
+public/lib/
+*.log

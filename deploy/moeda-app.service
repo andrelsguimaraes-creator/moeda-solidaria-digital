@@ -1,0 +1,16 @@
+# Copie para /etc/systemd/system/ e troque /srv/moeda-solidaria-digital e o usuário.
+[Unit]
+Description=Moeda Solidária Digital - carteira e painel do emissor
+After=network.target moeda-rede.service
+Wants=moeda-rede.service
+
+[Service]
+User=moeda
+WorkingDirectory=/srv/moeda-solidaria-digital
+ExecStart=/usr/bin/node servidor.js
+Restart=always
+RestartSec=5
+MemoryMax=400M
+
+[Install]
+WantedBy=multi-user.target

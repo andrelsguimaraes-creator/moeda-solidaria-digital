@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Painel do emissor · moeda solidária</title>
+<link rel="icon" href="/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/estilo.css?v=3">
+</head>
+<body>
+<div class="faixa" id="faixa">PILOTO · dinheiro de teste, sem valor em reais</div>
+<main class="pagina larga" style="padding-bottom:60px">
+  <header class="topo">
+    <div class="marca"><i aria-hidden="true"></i><div><span id="marca-nome">Moeda</span><small>painel do emissor</small></div></div>
+  </header>
+  <div id="aviso" class="aviso" role="status" aria-live="polite" hidden></div>
+
+  <section id="entrada" hidden style="max-width:380px">
+    <h1>Entrar</h1>
+    <form id="f-entrar">
+      <label for="senha">Senha do emissor</label>
+      <input id="senha" type="password" autocomplete="current-password" required>
+      <p><button>Entrar</button></p>
+    </form>
+  </section>
+
+  <section id="painel" hidden>
+    <div class="grade">
+      <div class="numero"><span>Em circulação</span><b id="n-total">—</b></div>
+      <div class="numero"><span>Emitido até hoje</span><b id="n-emitido">—</b></div>
+      <div class="numero"><span>Trocado por reais</span><b id="n-resgatado">—</b></div>
+      <div class="numero"><span>Pagamentos entre carteiras</span><b id="n-pagamentos">—</b></div>
+      <div class="numero"><span>Valor que girou</span><b id="n-girado">—</b></div>
+      <div class="numero"><span>Carteiras com movimento</span><b id="n-contas">—</b></div>
+      <div class="numero"><span>Fundo solidário</span><b id="n-fundo">—</b></div>
+    </div>
+    <p class="fraco">Na troca por reais, <b id="taxa">—</b> fica no fundo solidário. Pague por Pix o valor da tabela abaixo, que já vem descontado. O fundo só sai por decisão do conselho. <a href="/transparencia">Ver a página pública de transparência e conselho</a>.</p>
+    <p class="fraco">O lastro em reais tem que bater com "Em circulação": cada unidade emitida corresponde a R$ 1,00 guardado. <span id="rede"></span></p>
+
+    <div class="colunas">
+      <div>
+        <h2>Emitir moeda</h2>
+        <form id="f-emitir" class="cartao">
+          <label for="em-para" style="margin-top:0">Carteira que recebe</label>
+          <input id="em-para" placeholder="0x…" autocomplete="off" autocapitalize="off" spellcheck="false" required>
+          <label for="em-valor">Valor</label>
+          <input id="em-valor" inputmode="decimal" placeholder="0,00" autocomplete="off" required>
+          <label for="em-ref">De onde veio o real</label>
+          <input id="em-ref" placeholder="Ex.: Pix 10/03, feira da comunidade" maxlength="80" autocomplete="off" required>
+          <p class="fraco">A referência fica gravada na rede para sempre e é pública: não coloque nome completo, CPF nem telefone.</p>
+          <p><button>Emitir</button></p>
+        </form>
+      </div>
+      <div>
+        <h2>Cadastrar comércio</h2>
+        <form id="f-comercio" class="cartao">
+          <label for="co-end" style="margin-top:0">Carteira do comércio</label>
+          <input id="co-end" placeholder="0x…" autocomplete="off" autocapitalize="off" spellcheck="false" required>
+          <label for="co-nome">Nome que aparece para quem paga</label>
+          <input id="co-nome" placeholder="Ex.: Mercearia da Dona Ana" maxlength="60" autocomplete="off">
+          <p class="fraco">Nome em branco tira o comércio da lista.</p>
+          <p><button class="claro">Salvar comércio</button></p>
+        </form>
+        <ul class="extrato" id="comercios"></ul>
+      </div>
+    </div>
+
+    <h2>Emissões e trocas por reais</h2>
+    <div class="rola"><table>
+      <thead><tr><th>Quando</th><th>Tipo</th><th>Carteira</th><th>Referência / Pix</th><th style="text-align:right">Valor</th><th></th></tr></thead>
+      <tbody id="movimentos"></tbody>
+    </table></div>
+
+    <h2>Conselho</h2>
+    <p class="fraco">Quem manda na moeda é o conselho: cada pessoa tem um voto e vale a maioria. Este caixa entrou como primeiro integrante só para dar a partida. Inclua aqui as pessoas escolhidas pelo coletivo; depois disso, as decisões passam a ser votadas por elas, cada uma no próprio celular.</p>
+    <div class="colunas">
+      <form id="f-conselho" class="cartao">
+        <label for="cs-nome" style="margin-top:0">Nome da pessoa (fica público)</label>
+        <input id="cs-nome" maxlength="60" autocomplete="off" required>
+        <label for="cs-end">Carteira da pessoa</label>
+        <input id="cs-end" placeholder="0x…" autocomplete="off" autocapitalize="off" spellcheck="false" required>
+        <p><button class="claro">Propor inclusão no conselho</button></p>
+      </form>
+      <div>
+        <ul class="extrato" id="conselho"></ul>
+        <div id="tem-abertas" hidden>
+          <p><strong>Propostas esperando o voto do caixa</strong></p>
+          <ul class="extrato" id="abertas"></ul>
+        </div>
+      </div>
+    </div>
+
+    <h2>Emergência</h2>
+    <p class="fraco">Pausar bloqueia pagamentos, emissões e trocas. Para liberar de novo, o conselho precisa votar.</p>
+    <p style="max-width:280px"><button id="b-pausar" class="perigo">Pausar a moeda</button></p>
+  </section>
+</main>
+<script src="/emissor.js?v=3"></script>
+</body>
+</html>

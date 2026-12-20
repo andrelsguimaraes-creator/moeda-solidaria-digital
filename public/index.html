@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#14532d">
+<meta name="robots" content="noindex">
+<title>Carteira · moeda solidária</title>
+<link rel="manifest" href="/app.webmanifest">
+<link rel="icon" href="/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/estilo.css?v=3">
+</head>
+<body>
+<div class="faixa" id="faixa">PILOTO · dinheiro de teste, sem valor em reais</div>
+<main class="pagina">
+  <header class="topo">
+    <div class="marca"><i aria-hidden="true"></i><div><span id="marca-nome">Moeda</span><small id="marca-comunidade">moeda solidária digital</small></div></div>
+  </header>
+
+  <div id="aviso" class="aviso" role="status" aria-live="polite" hidden></div>
+
+  <!-- INÍCIO -->
+  <section id="t-inicio">
+    <div class="saldo"><span>Seu saldo</span><b id="saldo">—</b><em id="simbolo"></em></div>
+    <div class="acoes">
+      <button id="b-pagar" class="sol">Pagar</button>
+      <button id="b-receber" class="claro">Receber</button>
+    </div>
+    <h2>Movimento</h2>
+    <ul class="extrato" id="extrato"><li><div class="fraco">Carregando…</div></li></ul>
+  </section>
+
+  <!-- PAGAR -->
+  <section id="t-pagar" hidden>
+    <h1>Pagar</h1>
+    <div id="pg-leitor">
+      <p class="fraco">Aponte a câmera para o código de quem vai receber.</p>
+      <video id="video" playsinline muted></video>
+      <label for="pg-colar">Ou cole o endereço da carteira</label>
+      <input id="pg-colar" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="0x…">
+      <p><button id="pg-usar" class="claro">Usar este endereço</button></p>
+    </div>
+    <div id="pg-dados" hidden>
+      <p class="fraco">Para</p>
+      <div class="cartao"><strong id="pg-nome"></strong><div class="codigo" id="pg-para"></div></div>
+      <label for="pg-valor">Valor</label>
+      <input id="pg-valor" class="valor" inputmode="decimal" placeholder="0,00" autocomplete="off">
+      <p class="fraco" id="pg-saldo"></p>
+      <p><button id="pg-confirmar">Confirmar pagamento</button></p>
+      <p><button id="pg-outro" class="texto">Escolher outra pessoa</button></p>
+    </div>
+  </section>
+
+  <!-- RECEBER -->
+  <section id="t-receber" hidden>
+    <h1>Receber</h1>
+    <p class="fraco">Mostre este código para quem vai pagar.</p>
+    <div class="qr" id="qr"></div>
+    <label for="rc-valor">Valor a cobrar (opcional)</label>
+    <input id="rc-valor" class="valor" inputmode="decimal" placeholder="0,00" autocomplete="off">
+    <label>Endereço da sua carteira</label>
+    <div class="codigo" id="rc-endereco"></div>
+    <p><button id="rc-copiar" class="claro">Copiar endereço</button></p>
+  </section>
+
+  <!-- MAIS -->
+  <section id="t-mais" hidden>
+    <h1>Sua carteira</h1>
+    <div class="aviso nota">A carteira mora neste aparelho. Se você trocar de celular ou limpar o navegador, só as 12 palavras trazem o saldo de volta. Ninguém do coletivo tem cópia.</div>
+    <p><button id="b-palavras" class="claro">Ver minhas 12 palavras</button></p>
+    <ol class="palavras" id="palavras" hidden></ol>
+
+    <h2>Onde aceita</h2>
+    <ul class="extrato" id="comercios"><li><div class="fraco">Carregando…</div></li></ul>
+
+    <h2>Trocar por reais</h2>
+    <p class="fraco">A moeda sai da sua carteira e o coletivo devolve o valor em reais pela sua chave Pix. Uma pequena parte fica no fundo solidário da comunidade, que o conselho decide como usar.</p>
+    <label for="rs-valor">Valor</label>
+    <input id="rs-valor" inputmode="decimal" placeholder="0,00" autocomplete="off">
+    <label for="rs-pix">Sua chave Pix</label>
+    <input id="rs-pix" autocomplete="off" placeholder="CPF, telefone, e-mail ou chave aleatória">
+    <p><button id="rs-enviar" class="claro">Pedir a troca</button></p>
+
+    <h2>Quem manda na moeda</h2>
+    <p class="fraco">A moeda não tem dono. As decisões são do conselho da comunidade, um voto por pessoa, e as contas são abertas a todo mundo.</p>
+    <p><a class="botao" href="/transparencia" style="background:var(--cartao);color:var(--mata);box-shadow:inset 0 0 0 2px var(--mata)">Ver as contas e o conselho</a></p>
+
+    <h2>Já tenho carteira</h2>
+    <label for="rt-palavras">Digite as 12 palavras, separadas por espaço</label>
+    <textarea id="rt-palavras" rows="3" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+    <p><button id="rt-enviar" class="perigo">Trocar para esta carteira</button></p>
+    <p class="fraco">Isso substitui a carteira deste aparelho. Anote as 12 palavras da atual antes.</p>
+  </section>
+</main>
+
+<nav class="base" aria-label="Seções"><div>
+  <button data-tela="inicio" aria-current="page">Início</button>
+  <button data-tela="pagar">Pagar</button>
+  <button data-tela="receber">Receber</button>
+  <button data-tela="mais">Carteira</button>
+</div></nav>
+
+<script src="/lib/ethers.umd.min.js"></script>
+<script src="/lib/qrcode.js"></script>
+<script src="/lib/jsQR.js"></script>
+<script src="/carteira.js?v=4"></script>
+</body>
+</html>

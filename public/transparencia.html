@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#14532d">
+<title>Transparência e conselho · moeda solidária</title>
+<link rel="icon" href="/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/estilo.css?v=3">
+</head>
+<body>
+<div class="faixa" id="faixa">PILOTO · dinheiro de teste, sem valor em reais</div>
+<main class="pagina larga" style="padding-bottom:60px">
+  <header class="topo">
+    <div class="marca"><i aria-hidden="true"></i><div><span id="marca-nome">Moeda</span><small>transparência e conselho</small></div></div>
+    <a href="/" class="fraco">Abrir a carteira</a>
+  </header>
+  <div id="aviso" class="aviso" role="status" aria-live="polite" hidden></div>
+
+  <h1>As contas da moeda, abertas a todo mundo</h1>
+  <p class="fraco">A moeda não tem dono. Quem decide é o conselho, e cada pessoa do conselho tem um voto. Tudo o que aparece aqui vem direto da rede e não pode ser apagado nem alterado.</p>
+
+  <div class="grade">
+    <div class="numero"><span>Moedas em circulação</span><b id="n-total">—</b></div>
+    <div class="numero"><span>Reais que precisam estar guardados</span><b id="n-lastro">—</b></div>
+    <div class="numero"><span>Fundo solidário</span><b id="n-fundo">—</b></div>
+    <div class="numero"><span>Taxa de saída para reais</span><b id="n-taxa">—</b></div>
+    <div class="numero"><span>Pagamentos na comunidade</span><b id="n-pagamentos">—</b></div>
+    <div class="numero"><span>Valor que girou na comunidade</span><b id="n-girado">—</b></div>
+  </div>
+  <p class="fraco" id="rede"></p>
+
+  <div class="colunas">
+    <div>
+      <h2>Conselho</h2>
+      <ul class="extrato" id="conselho"></ul>
+    </div>
+    <div>
+      <h2>Onde aceita</h2>
+      <ul class="extrato" id="comercios"></ul>
+    </div>
+  </div>
+
+  <section id="sou-conselho" hidden>
+    <h2>Fazer uma proposta</h2>
+    <form id="f-propor" class="cartao" style="max-width:520px">
+      <label for="pr-tipo" style="margin-top:0">O que você propõe</label>
+      <select id="pr-tipo">
+        <option value="5">Usar dinheiro do fundo solidário</option>
+        <option value="4">Mudar a taxa de saída</option>
+        <option value="1">Incluir pessoa no conselho</option>
+        <option value="2">Retirar pessoa do conselho</option>
+        <option value="3">Autorizar ou desautorizar um caixa (emissor)</option>
+        <option value="7">Recuperar carteira perdida</option>
+        <option value="6">Pausar ou liberar a moeda</option>
+      </select>
+      <div id="c-alvo"><label for="pr-alvo" id="r-alvo">Carteira</label><input id="pr-alvo" placeholder="0x…" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+      <div id="c-destino"><label for="pr-destino">Carteira nova da pessoa</label><input id="pr-destino" placeholder="0x…" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+      <div id="c-valor"><label for="pr-valor" id="r-valor">Valor</label><input id="pr-valor" inputmode="decimal" autocomplete="off"></div>
+      <div id="c-simnao"><label for="pr-simnao" id="r-simnao">Decisão</label><select id="pr-simnao"><option value="1">Sim</option><option value="0">Não</option></select></div>
+      <div id="c-texto"><label for="pr-texto" id="r-texto">Explicação</label><input id="pr-texto" maxlength="140" autocomplete="off"></div>
+      <p class="fraco">A proposta e o seu voto ficam públicos. Ela vale quando mais da metade do conselho votar sim.</p>
+      <p><button>Propor e votar sim</button></p>
+    </form>
+    <p style="max-width:280px"><button id="b-pausar" class="perigo">Pausar a moeda (emergência)</button></p>
+  </section>
+
+  <h2>Propostas e votos</h2>
+  <div id="propostas"></div>
+</main>
+<script src="/lib/ethers.umd.min.js"></script>
+<script src="/transparencia.js?v=1"></script>
+</body>
+</html>
